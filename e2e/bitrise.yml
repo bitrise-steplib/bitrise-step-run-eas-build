@@ -48,3 +48,12 @@ workflows:
         - repository_url: $SAMPLE_APP_URL
         - branch: $SAMPLE_APP_BRANCH
         - clone_into_dir: ./_tmp
+    - script:
+        title: Install sample app dependencies
+        inputs:
+        - content: |-
+            #!/bin/env bash
+            set -ex
+            # eas-cli resolves iOS entitlements from the project's own expo package
+            cd ./_tmp
+            npm ci --no-audit --no-fund
